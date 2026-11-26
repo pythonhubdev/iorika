@@ -1,6 +1,6 @@
-# Iorika
-
-> Build your own way.
+<p align="center">
+	<img src="assets/logo.webp" alt="Iorika — Build your own way." width="600">
+</p>
 
 An **experimental** polyglot backend framework: a Rust transport core with
 idiomatic lanes for **TypeScript**, **Python** and **Dart**.
