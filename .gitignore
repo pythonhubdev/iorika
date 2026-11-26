@@ -1,0 +1,35 @@
+# Rust
+/target/
+**/*.rs.bk
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+*.so
+*.pyd
+
+# Node / Bun
+node_modules/
+dist/
+*.node
+bun.lockb
+
+# Dart
+.dart_tool/
+build/
+pubspec_overrides.yaml
+
+# Native libraries
+*.dylib
+*.dll
+
+# Bench output (commit curated results only)
+bench/results/raw/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/

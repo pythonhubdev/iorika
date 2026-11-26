@@ -1,0 +1,8 @@
+[package]
+name = "iorika-ceiling"
+description = "Pure-Rust hello-world server: the performance upper bound for every Iorika benchmark."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]

@@ -1,0 +1,8 @@
+[package]
+name = "iorika-core"
+description = "Iorika transport core: HTTP, routing and request/response handoff. Knows nothing about host languages."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
