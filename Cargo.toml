@@ -7,6 +7,36 @@ version = "0.0.0"
 edition = "2024"
 publish = false
 
+# One version of each dependency for the whole workspace. Crates opt in with
+# `dep.workspace = true` and add only the features they need.
+[workspace.dependencies]
+# Runtime and shared types
+tokio = { version = "1.54", default-features = false }
+bytes = "1.12"
+http = "1.5"
+http-body-util = "0.1.5"
+
+# HTTP/1.1 + HTTP/2 (hyper uses the `h2` crate internally)
+hyper = { version = "1.13", default-features = false }
+hyper-util = { version = "0.1.21", default-features = false }
+
+# TLS (aws-lc-rs backend); HTTP/3 reuses the same rustls config inside QUIC
+rustls = { version = "0.23.46", default-features = false, features = ["aws_lc_rs", "std", "tls12", "logging"] }
+tokio-rustls = { version = "0.26.6", default-features = false, features = ["aws_lc_rs", "tls12", "logging"] }
+
+# HTTP/3 over QUIC (pre-1.0, kept behind the `http3` feature)
+h3 = "0.0.8"
+h3-quinn = "0.0.10"
+quinn = { version = "0.11.12", default-features = false, features = ["runtime-tokio", "rustls-aws-lc-rs", "log"] }
+
+# Routing and sockets
+matchit = "0.9.2"
+socket2 = { version = "0.6.5", features = ["all"] }
+
+# Allocators: binaries choose one, library crates never do
+mimalloc = { version = "0.1.52", default-features = false }
+tikv-jemallocator = "0.7"
+
 [profile.release]
 lto = "fat"
 codegen-units = 1
