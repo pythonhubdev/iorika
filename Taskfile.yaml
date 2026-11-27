@@ -1,0 +1,88 @@
+# Iorika task runner: https://taskfile.dev
+# Run `task` to list tasks. Pass extra arguments after `--`, e.g.
+# `task ceiling -- --threads 4`.
+#
+# Rust only for now. Python (maturin), Node (napi-rs), Bun and Dart tasks are
+# added with their lanes, so one `task` command drives every language.
+
+version: "3"
+
+vars:
+    CARGO: cargo
+
+tasks:
+    default:
+        desc: List available tasks
+        silent: true
+        cmds:
+            - task --list
+
+    # --- Check and build -----------------------------------------------------
+
+    check:
+        desc: Type-check the workspace with default features
+        cmds:
+            - "{{.CARGO}} check --workspace --all-targets"
+
+    check:features:
+        desc: Type-check every feature combination that must keep compiling
+        cmds:
+            - "{{.CARGO}} check -p iorika-core --no-default-features --features http1"
+            - "{{.CARGO}} check -p iorika-core --no-default-features --features http2"
+            - "{{.CARGO}} check -p iorika-core --features tls"
+            - "{{.CARGO}} check -p iorika-core --all-features"
+            - "{{.CARGO}} check -p iorika-ceiling --no-default-features --features jemalloc"
+
+    build:
+        desc: Debug build of the workspace
+        cmds:
+            - "{{.CARGO}} build --workspace"
+
+    build:release:
+        desc: Release build (fat LTO, one codegen unit); use this for benchmarks
+        cmds:
+            - "{{.CARGO}} build --workspace --release"
+
+    # --- Quality --------------------------------------------------------------
+
+    fmt:
+        desc: Format all Rust code
+        cmds:
+            - "{{.CARGO}} fmt --all"
+
+    fmt:check:
+        desc: Fail if any Rust code is not formatted
+        cmds:
+            - "{{.CARGO}} fmt --all --check"
+
+    lint:
+        desc: Clippy on all targets and features, warnings as errors
+        cmds:
+            - "{{.CARGO}} clippy --workspace --all-targets --all-features -- -D warnings"
+
+    test:
+        desc: Run all tests with all features
+        cmds:
+            - "{{.CARGO}} test --workspace --all-features"
+
+    ci:
+        desc: Everything CI runs, in order (format, lint, feature matrix, tests)
+        cmds:
+            -   task: fmt:check
+            -   task: lint
+            -   task: check:features
+            -   task: test
+
+    # --- Run ------------------------------------------------------------------
+
+    ceiling:
+        desc: "Run the pure-Rust ceiling server in release mode (args after --)"
+        cmds:
+            - "{{.CARGO}} run --release -p iorika-ceiling -- {{.CLI_ARGS}}"
+
+    # --- Housekeeping ---------------------------------------------------------
+
+    clean:
+        desc: Remove build artifacts
+        cmds:
+            - "{{.CARGO}} clean"
