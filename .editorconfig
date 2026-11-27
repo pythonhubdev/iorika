@@ -12,4 +12,6 @@ tab_width = 4
 # YAML does not allow tabs
 [*.{yml,yaml}]
 indent_style = space
-indent_size = 2
+indent_size = 4
+indent_style = tab
+tab_width = 4

@@ -33,3 +33,6 @@ bench/results/raw/
 .DS_Store
 .idea/
 .vscode/
+
+# Local agent context (not tracked)
+IDEA.md
